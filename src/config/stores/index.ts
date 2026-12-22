@@ -5,6 +5,7 @@ import {
   CITROLEAF_CATEGORIES,
   CITROLEAF_META,
   CITROLEAF_PRODUCTS,
+  CITROLEAF_OUT_OF_STOCK,
   CITROLEAF_STORE_CONFIG,
   CITROLEAF_STORE_ID,
 } from './citroleaf'
@@ -94,6 +95,15 @@ export function getStoreMeta(storeId: string): StoreMeta | undefined {
 
 export function getDemoStoreConfig(storeId: string): StoreConfig {
   return DEMO_CONFIG[storeId] ?? { ...DEFAULT_STORE_CONFIG, name: storeId }
+}
+
+/** Valor vivo de `outOfStockMode`, con fallback por tienda si no está en Firestore. */
+export function isOutOfStockMode(
+  config: Pick<StoreConfig, 'outOfStockMode'>,
+  storeId: string
+): boolean {
+  if (typeof config.outOfStockMode === 'boolean') return config.outOfStockMode
+  return storeId === CITROLEAF_STORE_ID ? CITROLEAF_OUT_OF_STOCK : false
 }
 
 export function getDemoCategories(storeId: string): Category[] {

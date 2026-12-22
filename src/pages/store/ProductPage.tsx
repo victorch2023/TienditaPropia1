@@ -9,10 +9,11 @@ import { formatSoles } from '../../utils/money'
 import { DriveImage } from '../../components/DriveImage'
 import { toDirectImageUrl } from '../../utils/driveImageUrl'
 import { OutOfStockModal } from '../../components/OutOfStockModal'
+import { useStoreConfig } from '../../hooks/useStoreConfig'
 import {
-  CITROLEAF_OUT_OF_STOCK,
   CITROLEAF_SINGLE_PRODUCT_MODE,
   CITROLEAF_STORE_ID,
+  isOutOfStockMode,
 } from '../../config/stores'
 import type { Product } from '../../types'
 
@@ -27,7 +28,8 @@ export function ProductPage() {
   const [added, setAdded] = useState(false)
   const [outOfStockOpen, setOutOfStockOpen] = useState(false)
   const { addItem } = useCart()
-  const waitlistMode = storeId === CITROLEAF_STORE_ID && CITROLEAF_OUT_OF_STOCK
+  const { config } = useStoreConfig()
+  const waitlistMode = isOutOfStockMode(config, storeId)
 
   useEffect(() => {
     if (!id) return

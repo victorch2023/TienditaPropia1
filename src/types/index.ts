@@ -160,6 +160,11 @@ export interface StoreConfig {
   shippingByDistrito: Record<string, number>
   payments: StorePaymentsConfig
   description?: string
+  /**
+   * Modo sin stock: Comprar / Agregar al carrito abren el pop-up de lista de espera.
+   * Si es undefined se usa el default por tienda (ver isOutOfStockMode).
+   */
+  outOfStockMode?: boolean
 }
 
 export const DEFAULT_PAYMENTS_CONFIG: StorePaymentsConfig = {

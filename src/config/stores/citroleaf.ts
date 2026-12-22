@@ -33,7 +33,8 @@ export const CITROLEAF_DISABLE_BANK_TRANSFER = true
 /**
  * Modo sin stock: los botones Comprar de la home y "Agregar al carrito" del
  * detalle abren un pop-up con lista de espera por email (Firestore `stockWaitlist`).
- * Poner `false` para volver a habilitar Comprar.
+ * Default cuando `stores/citroleaf.outOfStockMode` no existe; el admin lo
+ * controla desde el Dashboard (Reactivar compra / Sin Stock).
  */
 export const CITROLEAF_OUT_OF_STOCK = true
 

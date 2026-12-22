@@ -33,6 +33,8 @@ function normalizeConfigForSave(config: StoreConfig): StoreConfig {
   return {
     ...config,
     shippingByDistrito,
+    // Lo controla el Dashboard; no pisarlo con un valor cargado antes.
+    outOfStockMode: undefined,
     logoUrl: config.logoUrl?.trim() ? toDirectImageUrl(config.logoUrl) : undefined,
     heroBannerUrl: config.heroBannerUrl?.trim()
       ? toDirectImageUrl(config.heroBannerUrl)

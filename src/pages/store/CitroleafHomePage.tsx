@@ -7,8 +7,8 @@ import { useProducts } from '../../hooks/useProducts'
 import { useStore } from '../../hooks/useStore'
 import { useStoreConfig } from '../../hooks/useStoreConfig'
 import {
-  CITROLEAF_OUT_OF_STOCK,
   CITROLEAF_SINGLE_PRODUCT_MODE,
+  isOutOfStockMode,
   pickCitroleafSingleProduct,
 } from '../../config/stores'
 import heroLeft from '../../assets/citroleaf/hero-left.jpg'
@@ -55,9 +55,10 @@ export function CitroleafHomePage() {
     return path('catalogo')
   }, [singleProduct, path])
 
-  // Sin stock: Comprar abre el pop-up de lista de espera. Flag: CITROLEAF_OUT_OF_STOCK
+  // Sin stock: Comprar abre el pop-up de lista de espera. Admin → Dashboard (outOfStockMode)
+  const outOfStock = isOutOfStockMode(config, storeId)
   const renderBuy = (className: string) =>
-    CITROLEAF_OUT_OF_STOCK ? (
+    outOfStock ? (
       <button
         type="button"
         onClick={() => setOutOfStockOpen(true)}
