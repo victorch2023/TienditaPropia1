@@ -31,6 +31,7 @@ export {
   CITROLEAF_SKIP_FISCAL_RECEIPT,
   CITROLEAF_HIDE_IGV_LINE,
   CITROLEAF_DISABLE_BANK_TRANSFER,
+  CITROLEAF_OUT_OF_STOCK,
   pickCitroleafSingleProduct,
 } from './citroleaf'
 export { TIENDITA_META, TIENDITA_STORE_CONFIG } from './tiendita'

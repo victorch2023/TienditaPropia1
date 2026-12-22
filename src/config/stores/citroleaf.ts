@@ -30,6 +30,13 @@ export const CITROLEAF_HIDE_IGV_LINE = true
  */
 export const CITROLEAF_DISABLE_BANK_TRANSFER = true
 
+/**
+ * Modo sin stock: los botones Comprar de la home y "Agregar al carrito" del
+ * detalle abren un pop-up con lista de espera por email (Firestore `stockWaitlist`).
+ * Poner `false` para volver a habilitar Comprar.
+ */
+export const CITROLEAF_OUT_OF_STOCK = true
+
 /** Elige el producto al que apunta Comprar / catálogo en modo single-product. */
 export function pickCitroleafSingleProduct(
   products: Product[]

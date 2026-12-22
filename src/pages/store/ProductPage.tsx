@@ -8,7 +8,9 @@ import { LoadingSpinner } from '../../components/LoadingSpinner'
 import { formatSoles } from '../../utils/money'
 import { DriveImage } from '../../components/DriveImage'
 import { toDirectImageUrl } from '../../utils/driveImageUrl'
+import { OutOfStockModal } from '../../components/OutOfStockModal'
 import {
+  CITROLEAF_OUT_OF_STOCK,
   CITROLEAF_SINGLE_PRODUCT_MODE,
   CITROLEAF_STORE_ID,
 } from '../../config/stores'
@@ -23,7 +25,9 @@ export function ProductPage() {
   const [selectedVariant, setSelectedVariant] = useState<string | undefined>()
   const [loading, setLoading] = useState(true)
   const [added, setAdded] = useState(false)
+  const [outOfStockOpen, setOutOfStockOpen] = useState(false)
   const { addItem } = useCart()
+  const waitlistMode = storeId === CITROLEAF_STORE_ID && CITROLEAF_OUT_OF_STOCK
 
   useEffect(() => {
     if (!id) return
@@ -134,6 +138,9 @@ export function ProductPage() {
           </div>
         )}
 
+        {waitlistMode ? (
+          <p className="mt-4 text-sm font-medium text-gray-500">Sin stock por el momento</p>
+        ) : (
         <div className="mt-4 flex items-center gap-4">
           <label className="text-sm font-medium text-gray-700">Cantidad</label>
           <input
@@ -146,19 +153,42 @@ export function ProductPage() {
           />
           <span className="text-sm text-gray-500">{maxStock} disponibles</span>
         </div>
+        )}
 
-        <button
-          onClick={handleAdd}
-          disabled={maxStock <= 0}
-          className="mt-6 w-full rounded-lg bg-brand-600 px-6 py-3 font-medium text-white hover:bg-brand-700 disabled:opacity-50"
-        >
-          {maxStock <= 0 ? 'Agotado' : added ? '¡Agregado!' : 'Agregar al carrito'}
-        </button>
+        {waitlistMode ? (
+          <button
+            type="button"
+            onClick={() => setOutOfStockOpen(true)}
+            aria-haspopup="dialog"
+            className="mt-6 w-full rounded-lg bg-brand-600 px-6 py-3 font-medium text-white hover:bg-brand-700"
+          >
+            Agregar al carrito
+          </button>
+        ) : (
+          <button
+            onClick={handleAdd}
+            disabled={maxStock <= 0}
+            className="mt-6 w-full rounded-lg bg-brand-600 px-6 py-3 font-medium text-white hover:bg-brand-700 disabled:opacity-50"
+          >
+            {maxStock <= 0 ? 'Agotado' : added ? '¡Agregado!' : 'Agregar al carrito'}
+          </button>
+        )}
 
-        <Link to={path('carrito')} className="mt-3 block text-center text-sm text-brand-600 hover:underline">
-          Ver carrito
-        </Link>
+        {!waitlistMode && (
+          <Link to={path('carrito')} className="mt-3 block text-center text-sm text-brand-600 hover:underline">
+            Ver carrito
+          </Link>
+        )}
       </div>
+
+      {waitlistMode && (
+        <OutOfStockModal
+          open={outOfStockOpen}
+          onClose={() => setOutOfStockOpen(false)}
+          storeId={storeId}
+          productId={product.id}
+        />
+      )}
     </div>
   )
 }

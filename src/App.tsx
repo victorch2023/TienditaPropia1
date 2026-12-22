@@ -19,6 +19,7 @@ import { AdminCategoriesPage } from './pages/admin/AdminCategoriesPage'
 import { AdminOrdersPage } from './pages/admin/AdminOrdersPage'
 import { AdminConfigPage } from './pages/admin/AdminConfigPage'
 import { AdminBillingPage } from './pages/admin/AdminBillingPage'
+import { AdminWaitlistPage } from './pages/admin/AdminWaitlistPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { DEFAULT_STORE_ID, isKnownStoreId } from './config/stores'
 import {
@@ -90,6 +91,7 @@ function StoreRoutes() {
         <Route path="productos" element={<AdminProductsPage />} />
         <Route path="categorias" element={<AdminCategoriesPage />} />
         <Route path="pedidos" element={<AdminOrdersPage />} />
+        <Route path="lista-espera" element={<AdminWaitlistPage />} />
         <Route path="facturacion" element={<AdminBillingPage />} />
         <Route path="config" element={<AdminConfigPage />} />
       </Route>
@@ -144,6 +146,7 @@ function CustomDomainApp({ storeId }: { storeId: string }) {
             <Route path="productos" element={<AdminProductsPage />} />
             <Route path="categorias" element={<AdminCategoriesPage />} />
             <Route path="pedidos" element={<AdminOrdersPage />} />
+            <Route path="lista-espera" element={<AdminWaitlistPage />} />
             <Route path="facturacion" element={<AdminBillingPage />} />
             <Route path="config" element={<AdminConfigPage />} />
           </Route>

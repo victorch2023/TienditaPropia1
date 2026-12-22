@@ -77,5 +77,27 @@ service cloud.firestore {
       allow update: if ('storeId' in resource.data && isStoreAdmin(resource.data.storeId))
         || (!('storeId' in resource.data) && isAdmin());
     }
+
+    /**
+     * Lista de espera "sin stock": alta pública (incluso anónima), sin update
+     * (un email repetido se rechaza). Solo admins de la tienda leen/borran.
+     */
+    function isValidWaitlistEntry(data) {
+      return data.keys().hasAll(['storeId', 'email', 'createdAt'])
+        && data.keys().hasOnly(['storeId', 'email', 'productId', 'createdAt'])
+        && data.storeId is string
+        && data.storeId.size() > 0 && data.storeId.size() <= 64
+        && data.email is string
+        && data.email.size() <= 254
+        && data.email == data.email.lower()
+        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && (!('productId' in data) || (data.productId is string && data.productId.size() <= 128))
+        && data.createdAt == request.time;
+    }
+
+    match /stockWaitlist/{entryId} {
+      allow create: if isValidWaitlistEntry(request.resource.data);
+      allow read, delete: if isStoreAdmin(resource.data.storeId);
+    }
   }
 }

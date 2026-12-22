@@ -1,11 +1,13 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ProductCard } from '../../components/ProductCard'
 import { LoadingSpinner } from '../../components/LoadingSpinner'
+import { OutOfStockModal } from '../../components/OutOfStockModal'
 import { useProducts } from '../../hooks/useProducts'
 import { useStore } from '../../hooks/useStore'
 import { useStoreConfig } from '../../hooks/useStoreConfig'
 import {
+  CITROLEAF_OUT_OF_STOCK,
   CITROLEAF_SINGLE_PRODUCT_MODE,
   pickCitroleafSingleProduct,
 } from '../../config/stores'
@@ -35,19 +37,40 @@ function Marquee({ text }: { text: string }) {
 export function CitroleafHomePage() {
   const { products, loading } = useProducts(true)
   const { config } = useStoreConfig()
-  const { path } = useStore()
+  const { storeId, path } = useStore()
+  const [outOfStockOpen, setOutOfStockOpen] = useState(false)
   const featured = CITROLEAF_SINGLE_PRODUCT_MODE
     ? products.slice(0, 1)
     : products.slice(0, 4)
+  const singleProduct = useMemo(
+    () => pickCitroleafSingleProduct(products),
+    [products]
+  )
 
   // Comprar / Ver todo → detalle del producto (no listado). Flag: CITROLEAF_SINGLE_PRODUCT_MODE
   const shopTo = useMemo(() => {
-    if (CITROLEAF_SINGLE_PRODUCT_MODE) {
-      const product = pickCitroleafSingleProduct(products)
-      if (product) return path(`producto/${product.id}`)
+    if (CITROLEAF_SINGLE_PRODUCT_MODE && singleProduct) {
+      return path(`producto/${singleProduct.id}`)
     }
     return path('catalogo')
-  }, [products, path])
+  }, [singleProduct, path])
+
+  // Sin stock: Comprar abre el pop-up de lista de espera. Flag: CITROLEAF_OUT_OF_STOCK
+  const renderBuy = (className: string) =>
+    CITROLEAF_OUT_OF_STOCK ? (
+      <button
+        type="button"
+        onClick={() => setOutOfStockOpen(true)}
+        aria-haspopup="dialog"
+        className={className}
+      >
+        Comprar
+      </button>
+    ) : (
+      <Link to={shopTo} className={className}>
+        Comprar
+      </Link>
+    )
 
   return (
     <div className="bg-[#F2F0EB] text-[#261F1A]">
@@ -81,12 +104,9 @@ export function CitroleafHomePage() {
               {config.description ||
                 'Protección natural para tu piel y para tu planeta'}
             </p>
-            <Link
-              to={shopTo}
-              className="mt-8 inline-block border border-white px-8 py-3.5 text-[11px] font-medium uppercase tracking-[0.25em] text-white transition hover:bg-white hover:text-[#261F1A]"
-            >
-              Comprar
-            </Link>
+            {renderBuy(
+              'mt-8 inline-block border border-white px-8 py-3.5 text-[11px] font-medium uppercase tracking-[0.25em] text-white transition hover:bg-white hover:text-[#261F1A]'
+            )}
           </div>
         </div>
       </section>
@@ -146,12 +166,9 @@ export function CitroleafHomePage() {
           <h2 className="font-citro-serif text-3xl md:text-5xl">
             Para pieles reales y noches tranquilas
           </h2>
-          <Link
-            to={shopTo}
-            className="mt-8 inline-block border border-[#F2F0EB] px-8 py-3 text-[11px] uppercase tracking-[0.25em] transition hover:bg-[#F2F0EB] hover:text-[#261F1A]"
-          >
-            Comprar
-          </Link>
+          {renderBuy(
+            'mt-8 inline-block border border-[#F2F0EB] px-8 py-3 text-[11px] uppercase tracking-[0.25em] transition hover:bg-[#F2F0EB] hover:text-[#261F1A]'
+          )}
         </div>
       </section>
 
@@ -219,6 +236,13 @@ export function CitroleafHomePage() {
           © {new Date().getFullYear()} CITROLEAF. Envíos en Lima Metropolitana.
         </p>
       </footer>
+
+      <OutOfStockModal
+        open={outOfStockOpen}
+        onClose={() => setOutOfStockOpen(false)}
+        storeId={storeId}
+        productId={singleProduct?.id}
+      />
     </div>
   )
 }

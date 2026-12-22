@@ -24,6 +24,7 @@ export function AdminLayout() {
     { to: path('admin/productos'), label: 'Productos' },
     { to: path('admin/categorias'), label: 'Categorías' },
     { to: path('admin/pedidos'), label: 'Pedidos' },
+    { to: path('admin/lista-espera'), label: 'Lista de espera' },
     { to: path('admin/facturacion'), label: 'Facturación' },
     { to: path('admin/config'), label: 'Configuración' },
   ]
