@@ -119,7 +119,7 @@ export function OutOfStockModal({ open, onClose, storeId, productId }: Props) {
               Mil disculpas. Por el momento no contamos con stock disponibles del
               producto. Pero ya estamos trabajando para tenerlo disponible cuanto
               antes. Si desea que le avisemos cuando dispongamos de unidades por
-              favor déjanos tu mail aquí.
+              favor déjenos su Email aquí.
             </p>
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-3">
               <label htmlFor={`${titleId}-email`} className="sr-only">
